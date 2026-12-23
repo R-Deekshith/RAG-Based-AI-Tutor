@@ -4,6 +4,10 @@ A local chapter-based AI tutor. Upload a PDF chapter, ask questions, and receive
 
 The project uses Python, FastAPI, PyMuPDF, NumPy, Ollama, and a plain HTML/CSS/JavaScript frontend. No paid API is required.
 
+## Project demo
+
+[Watch the AI Tutor demo video (MP4, 3:20)](https://github.com/R-Deekshith/RAG-Based-AI-Tutor/releases/download/v1.0.2/AI-Tutor-Demo-Video.mp4)
+
 ## 1. Overview and run steps
 
 ### Requirements
