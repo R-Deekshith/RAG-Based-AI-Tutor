@@ -33,9 +33,12 @@ async def upload(file: UploadFile = File(...)):
     if not (file.filename or "").lower().endswith(".pdf"):
         raise HTTPException(400, "Only .pdf files are accepted")
 
-    data = await file.read()
+    # Read only up to the configured limit plus one byte.
+    # This rejects oversized uploads without loading the entire file into memory.
+    max_bytes = C.MAX_PDF_MB * 1024 * 1024
+    data = await file.read(max_bytes + 1)
 
-    if len(data) > C.MAX_PDF_MB * 1024 * 1024:
+    if len(data) > max_bytes:
         raise HTTPException(
             413,
             f"PDF larger than {C.MAX_PDF_MB} MB"
