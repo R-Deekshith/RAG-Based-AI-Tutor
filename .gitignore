@@ -1,0 +1,10 @@
+.venv/
+data/*/
+.env
+__pycache__/
+.DS_Store
+/AI_Tutor_RAG_Student_Build_Handout (1).pdf
+/Assignment (1).pdf
+/Weekly_Assignment_Intro.pdf
+
+static/images/Sound/*.png
