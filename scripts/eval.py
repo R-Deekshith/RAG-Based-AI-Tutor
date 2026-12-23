@@ -60,7 +60,9 @@ print("-" * 96)
 
 for case in golden:
     calls_before = chat_call_count[0]
-    result = rag.answer(case["q"], chunks, vecs)
+    result = rag.answer(
+        case["q"], chunks, vecs, image_items=items, image_vectors=image_vectors
+    )
     llm_called = chat_call_count[0] > calls_before
 
     image = images.pick_image(

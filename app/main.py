@@ -129,10 +129,12 @@ def chat(body: ChatIn):
         raise HTTPException(400, "Empty question")
 
     try:
-        res = rag.answer(q, chunks, vecs)
-
         if IMG_VECS is None:
             IMG_VECS = images.build_image_index(IMAGES)
+
+        res = rag.answer(
+            q, chunks, vecs, image_items=IMAGES, image_vectors=IMG_VECS
+        )
 
         img = images.pick_image(
             q,
@@ -152,7 +154,8 @@ def chat(body: ChatIn):
         "image": img,
         "sources": res["sources"],
         "debug": {
-            "top_score": round(res["top_score"], 3)
+            "top_score": round(res["top_score"], 3),
+            "metadata_source": res["metadata_source"]
         }
     }
 

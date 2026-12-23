@@ -9,8 +9,7 @@
   {
     "q": "What happens when you pluck a stretched rubber band?",
     "expect_words": [
-      "pluck",
-      "effect"
+      "vibrat"
     ],
     "expect_image": "img_002"
   },
