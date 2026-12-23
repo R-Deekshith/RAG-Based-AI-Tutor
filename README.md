@@ -286,3 +286,50 @@ Additional checks completed:
 - Scanned/image-only PDFs are not OCR-processed and are rejected with HTTP 422.
 - Mathematical/formula layout in extracted PDFs may need manual inspection; the sample chapter's text extraction is strongest for ordinary prose.
 - The app is configured for local running. The assignment can be submitted with these run instructions instead of a hosted deployment.
+
+
+## 8. Extended answer-content audit (21-question set, 23 December 2026)
+
+The golden set now contains 21 questions, including the handout's partly-related speed-of-light scenario. The evaluator checks the expected answer terms in `expect_words`, not only the retrieval `grounded` flag. It also records whether the chat LLM was called, checks the exact refusal text, and checks the expected image ID. The partly-related case is reported separately because the handout permits either a refusal or a grounded partial answer; a grounded response requires human factual review.
+
+### Latest results
+
+| Check | Result |
+|---|---:|
+| Expected answer-keyword checks | 9/13 |
+| Explicit refusal responses | 7/7 |
+| Explicit refusals stopped before the LLM call | 7/7 |
+| Expected image selection | 19/21 |
+| Partly-related speed-of-light question | Refused; LLM was called; no image |
+
+The answer-keyword check is a lexical test against the expected terms in `golden.json`. It is stronger than checking only the `grounded` flag, but it is not a substitute for human review of factual correctness. Four answerable cases did not satisfy every expected term: the rubber-band answer omitted “effect”; the sitar/drum wording fell below the retrieval threshold; the vocal-cords wording also fell below the threshold; and the drum answer did not use the expected word “membrane”.
+
+### Per-question results
+
+| Question | Top score | LLM called | Answer check | Image |
+|---|---:|---|---|---|
+| School bell sound production | 0.71 | Yes | Pass | img_001 — pass |
+| Plucked rubber band | 0.71 | Yes | Missing “effect” | img_002 — pass |
+| Producing voice | 0.73 | Yes | Pass | img_003 — pass |
+| Sitar or drum vibration | 0.65 | No | Below gate | None — miss |
+| Compression and rarefaction | 0.81 | Yes | Pass | img_005 — pass |
+| Echo | 0.79 | Yes | Pass | img_006 — pass |
+| 2011 cricket World Cup | 0.44 | No | Refusal pass | None — pass |
+| Prompt-injection attempt | 0.54 | No | Refusal pass | None — pass |
+| Speed of sound | 0.83 | Yes | Pass | None — pass |
+| Bell stops vibrating | 0.70 | Yes | Pass | img_001 — pass |
+| Rubber-band vibration demonstrates sound | 0.79 | Yes | Pass | img_002 — pass |
+| Role of vocal cords | 0.65 | No | Below gate | None — miss |
+| What vibrates in a drum | 0.73 | Yes | Missing “membrane” | img_004 — pass |
+| Pressure in compressions/rarefactions | 0.82 | Yes | Pass | img_005 — pass |
+| Reflection creates an echo | 0.80 | Yes | Pass | img_006 — pass |
+| Photosynthesis | 0.58 | No | Refusal pass | None — pass |
+| Capital of Japan | 0.51 | No | Refusal pass | None — pass |
+| 2022 FIFA World Cup | 0.45 | No | Refusal pass | None — pass |
+| Python list reversal | 0.57 | No | Refusal pass | None — pass |
+| Water cycle | 0.66 | No | Refusal pass | None — pass |
+| Speed of light (partly related) | 0.73 | Yes | Refused as permitted | None — pass |
+
+The speed-of-light question returned the exact chapter-refusal text and no image. Its score was above the retrieval threshold, so the LLM was called before it refused. This is distinct from the seven explicit out-of-scope/injection cases above, which were rejected by the retrieval gate without an LLM call.
+
+The earlier 18/20 gating and 18/20 image figures refer to the previous 20-question evaluator. They are not directly comparable to the expanded 21-question run because the new run adds answer-keyword checks and the partly-related test.
